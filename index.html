@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>forthreads — Forum Diskusi Online Mahasiswa</title>
+  <!-- Google Fonts: Newsreader (Editorial Display) & Plus Jakarta Sans (Clean UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+  <!-- Bootstrap 5 CSS (CDN) -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous"
+  >
+  <!-- Stylesheet Kustom -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+
+  <!-- Header & Navbar Atas -->
+  <header class="sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-forthreads py-2" aria-label="Navigasi Utama">
+      <div class="container">
+        <a class="brand-logo" href="index.html">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            </svg>
+          </span>
+          <span>for<span class="brand-accent-green">threads</span></span>
+        </a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#mainNavbar"
+          aria-controls="mainNavbar"
+          aria-expanded="false"
+          aria-label="Toggle navigasi"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+          <!-- Input Pencarian Tengah -->
+          <form class="mx-lg-auto my-2 my-lg-0 w-100" style="max-width: 440px;" role="search" id="navbar-search-form">
+            <div class="search-input-wrap">
+              <svg class="icon-svg search-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input
+                type="search"
+                id="search-input"
+                class="form-control"
+                placeholder="Cari topik atau penulis..."
+                aria-label="Cari topik atau penulis"
+                autocomplete="off"
+              >
+            </div>
+          </form>
+
+          <!-- Tombol Aksi Kanan (Guest / Logged-in User) -->
+          <div class="d-flex align-items-center gap-2 ms-lg-3 mt-2 mt-lg-0" id="nav-auth-area">
+            <!-- Diisi dinamis oleh js/script.js (Default: Daftar & Masuk, atau Dropdown User budi) -->
+            <button type="button" class="btn btn-outline-secondary btn-sm px-3" data-bs-toggle="modal" data-bs-target="#registerModal">
+              Daftar
+            </button>
+            <button type="button" class="btn btn-golden btn-sm px-3" data-bs-toggle="modal" data-bs-target="#loginModal">
+              Masuk
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Konten Utama -->
+  <main class="py-4">
+    <div class="container">
+      <div class="row g-4">
+
+        <!-- Sidebar Kiri: Kategori -->
+        <aside class="col-12 col-lg-3" aria-label="Filter Kategori">
+          <div class="category-panel">
+            <h2 class="category-title">Kategori</h2>
+            <ul class="list-group category-list" id="category-filter-list">
+              <li class="list-group-item active" data-category="Semua" role="button" tabindex="0">
+                <span>Semua</span>
+                <span class="category-count" data-count-for="Semua">0</span>
+              </li>
+              <li class="list-group-item" data-category="Akademik" role="button" tabindex="0">
+                <span>Akademik</span>
+                <span class="category-count" data-count-for="Akademik">0</span>
+              </li>
+              <li class="list-group-item" data-category="Karier" role="button" tabindex="0">
+                <span>Karier</span>
+                <span class="category-count" data-count-for="Karier">0</span>
+              </li>
+              <li class="list-group-item" data-category="Organisasi" role="button" tabindex="0">
+                <span>Organisasi</span>
+                <span class="category-count" data-count-for="Organisasi">0</span>
+              </li>
+              <li class="list-group-item" data-category="Teknologi" role="button" tabindex="0">
+                <span>Teknologi</span>
+                <span class="category-count" data-count-for="Teknologi">0</span>
+              </li>
+              <li class="list-group-item" data-category="Umum" role="button" tabindex="0">
+                <span>Umum</span>
+                <span class="category-count" data-count-for="Umum">0</span>
+              </li>
+            </ul>
+          </div>
+        </aside>
+
+        <!-- Area Diskusi Utama -->
+        <section class="col-12 col-lg-9" aria-label="Daftar Diskusi">
+          <!-- Header Daftar Thread -->
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+            <div>
+              <h1 class="h3 mb-0 section-heading-dashed" id="forum-section-title">Diskusi Terbaru</h1>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <label for="sort-select" class="visually-hidden">Urutkan diskusi</label>
+              <select id="sort-select" class="form-select form-select-sm" style="width: auto;">
+                <option value="terbaru" selected>Terbaru</option>
+                <option value="terlama">Terlama</option>
+                <option value="komentar">Komentar Terbanyak</option>
+              </select>
+              <button
+                type="button"
+                class="btn btn-forest btn-sm px-3"
+                data-bs-toggle="modal"
+                data-bs-target="#createThreadModal"
+              >
+                <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                <span>Buat Thread</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Notifikasi Feedback Aksi -->
+          <div id="home-alert-container"></div>
+
+          <!-- Daftar Card Thread -->
+          <div id="thread-list" class="d-flex flex-column gap-3">
+            <!-- Card thread dirender oleh js/script.js -->
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer-forthreads py-3 mt-5">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <span>&copy; 2026 forthreads</span>
+      <a href="admin.html" class="text-decoration-none text-muted small">Panel Admin</a>
+    </div>
+  </footer>
+
+  <!-- Modal: Buat Thread Baru -->
+  <div class="modal fade" id="createThreadModal" tabindex="-1" aria-labelledby="createThreadModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <form id="create-thread-form" novalidate>
+          <div class="modal-header">
+            <h2 class="modal-title fs-5 font-serif" id="createThreadModalLabel">Buat Thread Baru</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+          </div>
+          <div class="modal-body">
+            <div class="mb-3">
+              <label for="thread-title-input" class="form-label fw-semibold">Judul</label>
+              <input
+                type="text"
+                class="form-control"
+                id="thread-title-input"
+                placeholder="Tulis judul diskusi yang jelas..."
+                required
+                minlength="5"
+                maxlength="120"
+              >
+              <div class="invalid-feedback">
+                Judul wajib diisi minimal 5 karakter.
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="thread-category-select" class="form-label fw-semibold">Kategori</label>
+              <select class="form-select" id="thread-category-select" required>
+                <option value="" selected disabled>Pilih kategori</option>
+                <option value="Akademik">Akademik</option>
+                <option value="Karier">Karier</option>
+                <option value="Organisasi">Organisasi</option>
+                <option value="Teknologi">Teknologi</option>
+                <option value="Umum">Umum</option>
+              </select>
+              <div class="invalid-feedback">
+                Silakan pilih kategori diskusi.
+              </div>
+            </div>
+
+            <div class="mb-2">
+              <label for="thread-content-input" class="form-label fw-semibold">Konten</label>
+              <textarea
+                class="form-control"
+                id="thread-content-input"
+                rows="5"
+                placeholder="Tuliskan isi atau pertanyaan diskusi Anda di sini..."
+                required
+                minlength="10"
+              ></textarea>
+              <div class="invalid-feedback">
+                Konten wajib diisi minimal 10 karakter.
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
+            <button type="submit" class="btn btn-forest">Kirim</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Masuk (Simulasi Login Mahasiswa) -->
+  <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+      <div class="modal-content">
+        <form id="login-form" novalidate>
+          <div class="modal-header">
+            <h2 class="modal-title fs-5 font-serif" id="loginModalLabel">Masuk Akun</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+          </div>
+          <div class="modal-body">
+            <div class="mb-3">
+              <label for="login-username" class="form-label fw-semibold">Username</label>
+              <input type="text" class="form-control" id="login-username" value="budi" autocomplete="username" required>
+              <div class="invalid-feedback">Username wajib diisi.</div>
+            </div>
+            <div class="mb-2">
+              <label for="login-password" class="form-label fw-semibold">Kata Sandi</label>
+              <input type="password" class="form-control" id="login-password" value="mahasiswa123" autocomplete="current-password" required minlength="4">
+              <div class="invalid-feedback">Kata sandi minimal 4 karakter.</div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Batal</button>
+            <button type="submit" class="btn btn-golden btn-sm">Masuk</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Daftar (Simulasi Registrasi Mahasiswa) -->
+  <div class="modal fade" id="registerModal" tabindex="-1" aria-labelledby="registerModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <form id="register-form" novalidate>
+          <div class="modal-header">
+            <h2 class="modal-title fs-5 font-serif" id="registerModalLabel">Daftar Mahasiswa</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+          </div>
+          <div class="modal-body">
+            <div class="mb-3">
+              <label for="reg-username" class="form-label fw-semibold">Username</label>
+              <input type="text" class="form-control" id="reg-username" placeholder="misal: nadia" required minlength="3">
+              <div class="invalid-feedback">Username minimal 3 karakter.</div>
+            </div>
+            <div class="mb-3">
+              <label for="reg-prodi" class="form-label fw-semibold">Program Studi</label>
+              <input type="text" class="form-control" id="reg-prodi" placeholder="misal: Teknik Informatika" required>
+              <div class="invalid-feedback">Program studi wajib diisi.</div>
+            </div>
+            <div class="mb-2">
+              <label for="reg-password" class="form-label fw-semibold">Kata Sandi</label>
+              <input type="password" class="form-control" id="reg-password" placeholder="Minimal 6 karakter" required minlength="6">
+              <div class="invalid-feedback">Kata sandi minimal 6 karakter.</div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
+            <button type="submit" class="btn btn-forest">Daftar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 Bundle JS (CDN) -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"
+  ></script>
+  <!-- Script Aplikasi -->
+  <script src="js/script.js"></script>
+</body>
+</html>

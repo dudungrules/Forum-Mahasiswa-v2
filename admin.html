@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel — forthreads</title>
+  <!-- Google Fonts: Newsreader (Editorial Display) & Plus Jakarta Sans (Clean UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+  <!-- Bootstrap 5 CSS (CDN) -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous"
+  >
+  <!-- Stylesheet Kustom -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="admin">
+
+  <div class="admin-wrapper">
+    <!-- Sidebar Gelap Kiri -->
+    <aside class="admin-sidebar" aria-label="Menu Navigasi Admin">
+      <div class="admin-brand">
+        <a href="admin.html" class="admin-brand-name">
+          <span class="brand-mark brand-mark-admin" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            </svg>
+          </span>
+          <span>for<span class="brand-accent-yellow">threads</span></span>
+        </a>
+        <span class="admin-badge-label">admin</span>
+      </div>
+
+      <nav class="nav flex-column admin-nav" id="admin-sidebar-nav">
+        <button type="button" class="nav-link text-start active" data-admin-view="dashboard">
+          <span class="nav-link-inner">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="9" rx="1"></rect>
+              <rect x="14" y="3" width="7" height="5" rx="1"></rect>
+              <rect x="14" y="12" width="7" height="9" rx="1"></rect>
+              <rect x="3" y="16" width="7" height="5" rx="1"></rect>
+            </svg>
+            <span>Dashboard</span>
+          </span>
+        </button>
+        <button type="button" class="nav-link text-start" data-admin-view="threads">
+          <span class="nav-link-inner">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="8" y1="13" x2="16" y2="13"></line>
+              <line x1="8" y1="17" x2="13" y2="17"></line>
+            </svg>
+            <span>Thread</span>
+          </span>
+        </button>
+        <button type="button" class="nav-link text-start" data-admin-view="comments">
+          <span class="nav-link-inner">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+            <span>Komentar</span>
+          </span>
+        </button>
+        <button type="button" class="nav-link text-start" data-admin-view="categories">
+          <span class="nav-link-inner">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+              <line x1="7" y1="7" x2="7.01" y2="7"></line>
+            </svg>
+            <span>Kategori</span>
+          </span>
+        </button>
+        <button type="button" class="nav-link text-start" data-admin-view="reports">
+          <span class="nav-link-inner">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+              <line x1="4" y1="22" x2="4" y2="15"></line>
+            </svg>
+            <span>Laporan</span>
+          </span>
+          <span class="badge bg-danger rounded-pill tabular-nums" id="sidebar-report-badge">1</span>
+        </button>
+      </nav>
+
+      <hr class="admin-divider">
+
+      <nav class="nav flex-column admin-nav mt-auto">
+        <a href="index.html" class="nav-link">
+          <span class="nav-link-inner">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+            <span>Lihat Forum</span>
+          </span>
+        </a>
+        <a href="index.html" class="nav-link text-danger" id="admin-logout-link">
+          <span class="nav-link-inner">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+              <polyline points="16 17 21 12 16 7"></polyline>
+              <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
+            <span>Logout</span>
+          </span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Konten Utama Admin -->
+    <main class="admin-main">
+      <!-- Notifikasi Aksi Admin -->
+      <div id="admin-alert-container"></div>
+
+      <!-- VIEW 1: DASHBOARD -->
+      <section id="view-dashboard" class="admin-view-section">
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+          <h1 class="h3 mb-0">Dashboard</h1>
+          <span class="text-muted small">Ringkasan aktivitas forum mahasiswa</span>
+        </div>
+
+        <!-- 4 Kartu Statistik -->
+        <div class="row g-3 mb-4">
+          <div class="col-12 col-sm-6 col-xl-3">
+            <div class="stat-card">
+              <div class="d-flex justify-content-between align-items-start gap-2">
+                <div>
+                  <div class="stat-label">Total Thread</div>
+                  <div class="stat-value" id="stat-total-threads">0</div>
+                </div>
+                <span class="stat-icon-box" aria-hidden="true">
+                  <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="8" y1="13" x2="16" y2="13"></line>
+                  </svg>
+                </span>
+              </div>
+              <div class="stat-sub" id="stat-sub-threads">0 di-pin &middot; 0 dikunci</div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-xl-3">
+            <div class="stat-card">
+              <div class="d-flex justify-content-between align-items-start gap-2">
+                <div>
+                  <div class="stat-label">Total Komentar</div>
+                  <div class="stat-value" id="stat-total-comments">0</div>
+                </div>
+                <span class="stat-icon-box" aria-hidden="true">
+                  <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                  </svg>
+                </span>
+              </div>
+              <div class="stat-sub">Termasuk balasan berjenjang</div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-xl-3">
+            <div class="stat-card">
+              <div class="d-flex justify-content-between align-items-start gap-2">
+                <div>
+                  <div class="stat-label">Total Pengguna</div>
+                  <div class="stat-value" id="stat-total-users">18</div>
+                </div>
+                <span class="stat-icon-box" aria-hidden="true">
+                  <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                  </svg>
+                </span>
+              </div>
+              <div class="stat-sub">Mahasiswa aktif terdata</div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-xl-3">
+            <div class="stat-card">
+              <div class="d-flex justify-content-between align-items-start gap-2">
+                <div>
+                  <div class="stat-label">Laporan Baru</div>
+                  <div class="stat-value text-danger" id="stat-total-reports">1</div>
+                </div>
+                <span class="stat-icon-box stat-icon-box-danger" aria-hidden="true">
+                  <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+                    <line x1="4" y1="22" x2="4" y2="15"></line>
+                  </svg>
+                </span>
+              </div>
+              <div class="stat-sub" id="stat-sub-reports">Menunggu tinjauan moderator</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bagian Manajemen Thread (Ringkasan Dashboard) -->
+        <div class="admin-table-card p-3 p-md-4">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="h5 mb-0">Manajemen Thread</h2>
+            <button type="button" class="btn btn-outline-dark btn-sm" id="btn-view-all-threads">
+              Lihat semua
+            </button>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table table-hover admin-table mb-0">
+              <thead>
+                <tr>
+                  <th>Judul Thread</th>
+                  <th>Kategori</th>
+                  <th>Status</th>
+                  <th class="text-end">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="dashboard-thread-tbody">
+                <!-- Diisi oleh js/script.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: KELOLA THREAD -->
+      <section id="view-threads" class="admin-view-section d-none">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+          <h1 class="h3 mb-0">Kelola Thread</h1>
+          <button type="button" class="btn btn-outline-secondary btn-sm" id="btn-reset-demo">
+            Reset Data Demo
+          </button>
+        </div>
+
+        <div class="admin-table-card p-3 p-md-4 mb-3">
+          <div class="table-responsive">
+            <table class="table table-hover admin-table mb-0">
+              <thead>
+                <tr>
+                  <th>Judul Thread</th>
+                  <th>Kategori</th>
+                  <th>Penulis</th>
+                  <th>Status</th>
+                  <th class="text-end">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="manage-thread-tbody">
+                <!-- Diisi oleh js/script.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Catatan Aturan Status -->
+        <div class="status-note-box">
+          <strong>Catatan:</strong> Status thread hanya satu: aktif, pin, atau dikunci. Mem-pin thread yang dikunci mengganti statusnya menjadi pin.
+        </div>
+      </section>
+
+      <!-- VIEW 3: KOMENTAR -->
+      <section id="view-comments" class="admin-view-section d-none">
+        <h1 class="h3 mb-4">Kelola Komentar</h1>
+        <div class="admin-table-card p-3 p-md-4">
+          <div class="table-responsive">
+            <table class="table table-hover admin-table mb-0">
+              <thead>
+                <tr>
+                  <th>Penulis</th>
+                  <th>Isi Komentar</th>
+                  <th>Thread</th>
+                  <th>Waktu</th>
+                  <th class="text-end">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="admin-comments-tbody">
+                <!-- Diisi oleh js/script.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: KATEGORI -->
+      <section id="view-categories" class="admin-view-section d-none">
+        <h1 class="h3 mb-4">Daftar Kategori</h1>
+        <div class="admin-table-card p-3 p-md-4">
+          <div class="table-responsive">
+            <table class="table table-hover admin-table mb-0">
+              <thead>
+                <tr>
+                  <th>Nama Kategori</th>
+                  <th>Jumlah Thread</th>
+                </tr>
+              </thead>
+              <tbody id="admin-categories-tbody">
+                <!-- Diisi oleh js/script.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 5: LAPORAN -->
+      <section id="view-reports" class="admin-view-section d-none">
+        <h1 class="h3 mb-4">Laporan Pengguna</h1>
+        <div class="admin-table-card p-3 p-md-4">
+          <div class="table-responsive">
+            <table class="table table-hover admin-table mb-0">
+              <thead>
+                <tr>
+                  <th>Pelapor</th>
+                  <th>Alasan / Target</th>
+                  <th>Status</th>
+                  <th class="text-end">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="admin-reports-tbody">
+                <!-- Diisi oleh js/script.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Modal: Edit Thread dari Halaman Admin -->
+  <div class="modal fade" id="adminEditThreadModal" tabindex="-1" aria-labelledby="adminEditThreadModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <form id="admin-edit-thread-form" novalidate>
+          <input type="hidden" id="admin-edit-thread-id">
+          <div class="modal-header">
+            <h2 class="modal-title fs-5 font-serif" id="adminEditThreadModalLabel">Edit Thread</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+          </div>
+          <div class="modal-body">
+            <div class="mb-3">
+              <label for="admin-edit-title" class="form-label fw-semibold">Judul</label>
+              <input type="text" class="form-control" id="admin-edit-title" required minlength="5" maxlength="120">
+              <div class="invalid-feedback">Judul wajib diisi minimal 5 karakter.</div>
+            </div>
+            <div class="mb-3">
+              <label for="admin-edit-category" class="form-label fw-semibold">Kategori</label>
+              <select class="form-select" id="admin-edit-category" required>
+                <option value="Akademik">Akademik</option>
+                <option value="Karier">Karier</option>
+                <option value="Organisasi">Organisasi</option>
+                <option value="Teknologi">Teknologi</option>
+                <option value="Umum">Umum</option>
+              </select>
+            </div>
+            <div class="mb-2">
+              <label for="admin-edit-content" class="form-label fw-semibold">Konten</label>
+              <textarea class="form-control" id="admin-edit-content" rows="4" required minlength="10"></textarea>
+              <div class="invalid-feedback">Konten wajib diisi minimal 10 karakter.</div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
+            <button type="submit" class="btn btn-forest">Simpan</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 Bundle JS (CDN) -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"
+  ></script>
+  <!-- Script Aplikasi -->
+  <script src="js/script.js"></script>
+</body>
+</html>
